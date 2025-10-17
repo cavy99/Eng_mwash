@@ -1,0 +1,38 @@
+<?php
+header('Content-Type: application/json');
+
+// --- Configuration for Testing ---
+$VALID_EMAIL = "doctor@hospital.com";
+$VALID_PASSWORD = "StrongPassword123";
+
+// NOTE: In a real system, you would use a database and password_verify()
+// to check a securely hashed password.
+
+// Get JSON data
+$data = json_decode(file_get_contents('php://input'), true);
+
+$input_email = $data['email'] ?? '';
+$input_password = $data['password'] ?? '';
+$action = $data['action'] ?? '';
+
+$response = ['success' => false, 'message' => 'Invalid request.'];
+
+if ($action === 'login') {
+    if ($input_email === $VALID_EMAIL && $input_password === $VALID_PASSWORD) {
+        $response = [
+            'success' => true,
+            'message' => 'Login successful.',
+            'user' => ['name' => 'Dr. Obedi Mwashilindi', 'email' => $VALID_EMAIL]
+        ];
+    } else {
+        $response = ['success' => false, 'message' => 'Invalid email or password.'];
+    }
+}
+
+if ($action === 'logout') {
+    // In a real app, session would be destroyed here.
+    $response = ['success' => true, 'message' => 'Logged out successfully.'];
+}
+
+echo json_encode($response);
+?>

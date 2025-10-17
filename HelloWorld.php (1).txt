@@ -1,0 +1,49 @@
+<?php
+header('Content-Type: application/json');
+
+// --- Configuration for Alerts ---
+$STAFF_EMAIL = "mwashobedy00@gmail.com";
+$STAFF_PHONE = "+255619328311";
+$HOSPITAL_NAME = "mwashmedicalcentre";
+
+$data = json_decode(file_get_contents('php://input'), true);
+
+$alert_level = $data['level'] ?? 'Critical';
+$alert_vital = $data['vital'] ?? 'Unknown';
+$alert_message = $data['message'] ?? 'Abnormal reading detected.';
+
+
+// 1. Send SMS Notification (Placeholder)
+$sms_status = send_sms($STAFF_PHONE, $alert_level, $alert_message);
+
+// 2. Send Email Notification (Placeholder)
+$email_status = send_email($STAFF_EMAIL, $alert_level, $alert_vital, $alert_message);
+
+
+/** Placeholder for sending an SMS via an API (e.g., Twilio). */
+function send_sms($phone, $level, $message) {
+    $sms_body = "ALERT: {$level} from {$GLOBALS['HOSPITAL_NAME']}. Details: {$message}";
+    // Log the simulated action to the server's error log
+    error_log("SMS SENT to {$phone}: {$sms_body}");
+    return true; // Simulate success
+}
+
+/** Placeholder for sending an Email (e.g., using PHPMailer/SendGrid). */
+function send_email($email, $level, $vital, $message) {
+    $subject = "URGENT: {$level} Alert - {$vital} Abnormal Trend";
+    // Log the simulated action to the server's error log
+    error_log("EMAIL SENT to {$email} with subject: {$subject}");
+    return true; // Simulate success
+}
+
+
+// --- Final Response ---
+$response = [
+    'success' => true,
+    'message' => 'Alert received. SMS and Email notifications initiated (simulated).',
+    'sms_initiated' => $sms_status,
+    'email_initiated' => $email_status
+];
+
+echo json_encode($response);
+?>
